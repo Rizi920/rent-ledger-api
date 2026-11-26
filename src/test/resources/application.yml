@@ -1,0 +1,10 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:rent-ledger-test;DB_CLOSE_DELAY=-1
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+ledger:
+  fee:
+    rate: 0.08
+    minimum: 5000

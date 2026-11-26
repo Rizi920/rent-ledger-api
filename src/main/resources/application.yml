@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: rent-ledger-api
+  datasource:
+    # File-based H2 so data survives restarts. Point DB_URL at another database to switch.
+    url: ${DB_URL:jdbc:h2:file:./data/rent-ledger;AUTO_SERVER=TRUE}
+    username: ${DB_USERNAME:sa}
+    password: ${DB_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+ledger:
+  fee:
+    # Management fee: 8% of rent collected, minimum 5,000 per owner per month.
+    rate: ${LEDGER_FEE_RATE:0.08}
+    minimum: ${LEDGER_FEE_MINIMUM:5000}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
